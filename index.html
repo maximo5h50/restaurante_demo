@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Brasa Dorada — Restaurante</title>
+  <!-- Fuentes de Google: Playfair Display para títulos, Lato para cuerpo -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <!-- Iconos de Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER & NAVEGACIÓN
+       Barra fija en la parte superior con logo, links y carrito mati puto
+  ============================================================ -->
+  <header id="header">
+    <nav class="nav-container">
+
+      <!-- Logo del restaurante nalga de fabri --> 
+      <a href="#inicio" class="logo">
+        <span class="logo-icon">🔥</span>
+        <span class="logo-text">La Brasa <em>Dorada</em></span>
+      </a>
+
+      <!-- Menú de navegación (desktop) -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+        <li><a href="#menu" class="nav-link">Menú</a></li>
+        <li><a href="#promociones" class="nav-link">Promociones</a></li>
+        <li><a href="#opiniones" class="nav-link">Opiniones</a></li>
+        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+      </ul>
+
+      <!-- Botón del carrito de compras -->
+      <button class="cart-btn" id="cartBtn" aria-label="Ver carrito">
+        <i class="fas fa-shopping-cart"></i>
+        <!-- Contador de productos en el carrito -->
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+
+      <!-- Botón hamburguesa para menú móvil -->
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       SECCIÓN HERO (Principal)
+       Imagen de fondo, título llamativo y llamada a la acción
+  ============================================================ -->
+  <section id="inicio" class="hero">
+
+    <!-- Overlay oscuro para mejorar la legibilidad del texto -->
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <!-- Etiqueta pequeña decorativa -->
+      <span class="hero-tag">🌶️ Sabor Auténtico desde 1998</span>
+
+      <!-- Título principal con efecto de entrada -->
+      <h1 class="hero-title">
+        Donde cada bocado<br />
+        <em>cuenta una historia</em>
+      </h1>
+
+      <!-- Descripción breve -->
+      <p class="hero-desc">
+        Comida artesanal elaborada con ingredientes frescos del día.
+        Ven a vivir una experiencia gastronómica que no olvidarás.
+      </p>
+
+      <!-- Botones de llamada a la acción -->
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-primary">
+          <i class="fas fa-utensils"></i> Ver Menú
+        </a>
+        <a href="https://wa.me/573001234567" target="_blank" class="btn btn-outline">
+          <i class="fab fa-whatsapp"></i> Ordenar ahora
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator animado -->
+    <div class="scroll-indicator">
+      <span></span>
+    </div>
+
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN DE CARACTERÍSTICAS / VENTAJAS
+       Pequeños íconos que destacan las fortalezas del restaurante
+  ============================================================ -->
+  <section class="features">
+    <div class="container">
+      <div class="features-grid">
+
+        <div class="feature-item reveal">
+          <div class="feature-icon">🌿</div>
+          <h3>Ingredientes Frescos</h3>
+          <p>Seleccionamos lo mejor del mercado cada mañana</p>
+        </div>
+
+        <div class="feature-item reveal">
+          <div class="feature-icon">👨‍🍳</div>
+          <h3>Chef Experto</h3>
+          <p>25 años de experiencia en cocina tradicional</p>
+        </div>
+
+        <div class="feature-item reveal">
+          <div class="feature-icon">🚀</div>
+          <h3>Entrega Rápida</h3>
+          <p>Pedidos a domicilio en menos de 45 minutos</p>
+        </div>
+
+        <div class="feature-item reveal">
+          <div class="feature-icon">⭐</div>
+          <h3>5 Estrellas</h3>
+          <p>Más de 2,000 reseñas positivas de clientes</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN MENÚ
+       Tarjetas de productos con imagen, descripción, precio y carrito
+  ============================================================ -->
+  <section id="menu" class="menu-section">
+    <div class="container">
+
+      <!-- Encabezado de la sección -->
+      <div class="section-header reveal">
+        <span class="section-tag">Nuestra Propuesta</span>
+        <h2 class="section-title">Nuestro Menú</h2>
+        <p class="section-desc">Cada plato es preparado al momento con amor y dedicación</p>
+      </div>
+
+      <!-- Filtros por categoría -->
+      <div class="menu-filters reveal">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="principal">Platos Principales</button>
+        <button class="filter-btn" data-filter="entrada">Entradas</button>
+        <button class="filter-btn" data-filter="postre">Postres</button>
+        <button class="filter-btn" data-filter="bebida">Bebidas</button>
+      </div>
+
+      <!-- Grid de productos del menú -->
+      <div class="menu-grid" id="menuGrid">
+
+        <!-- Plato 1 -->
+        <div class="menu-card reveal" data-category="principal">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop" alt="Pollo a la Brasa" loading="lazy" />
+            <span class="card-badge">⭐ Popular</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Pollo a la Brasa</h3>
+            <p class="card-desc">Pollo marinado 24h en especias secretas, asado al carbón con papas doradas y ensalada fresca.</p>
+            <div class="card-footer">
+              <span class="card-price">$18.500</span>
+              <button class="add-cart-btn"
+                data-name="Pollo a la Brasa"
+                data-price="18500"
+                data-img="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=80&h=80&fit=crop">
+                <i class="fas fa-plus"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plato 2 -->
+        <div class="menu-card reveal" data-category="principal">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="Hamburguesa Artesanal" loading="lazy" />
+            <span class="card-badge new">🆕 Nuevo</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Hamburguesa Artesanal</h3>
+            <p class="card-desc">200g de carne angus, queso cheddar ahumado, tocineta crujiente y salsa de la casa en pan brioche.</p>
+            <div class="card-footer">
+              <span class="card-price">$22.000</span>
+              <button class="add-cart-btn"
+                data-name="Hamburguesa Artesanal"
+                data-price="22000"
+                data-img="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=80&h=80&fit=crop">
+                <i class="fas fa-plus"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plato 3 -->
+        <div class="menu-card reveal" data-category="principal">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop" alt="Pizza Napolitana" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Pizza Napolitana</h3>
+            <p class="card-desc">Masa madre de 48h, salsa de tomates San Marzano, mozzarella di bufala y albahaca fresca.</p>
+            <div class="card-footer">
+              <span class="card-price">$26.000</span>
+              <button class="add-cart-btn"
+                data-name="Pizza Napolitana"
+                data-price="26000"
+                data-img="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=80&h=80&fit=crop">
+                <i class="fas fa-plus"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plato 4 — Entrada -->
+        <div class="menu-card reveal" data-category="entrada">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1604909052743-94e838986d24?w=400&h=300&fit=crop" alt="Patacones con Hogao" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Patacones con Hogao</h3>
+            <p class="card-desc">Crujientes patacones de plátano verde, bañados en hogao casero de tomate y cebolla caramelizada.</p>
+            <div class="card-footer">
+              <span class="card-price">$9.500</span>
+              <button class="add-cart-btn"
+                data-name="Patacones con Hogao"
+                data-price="9500"
+                data-img="https://images.unsplash.com/photo-1604909052743-94e838986d24?w=80&h=80&fit=crop">
+                <i class="fas fa-plus"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plato 5 — Entrada -->
+        <div class="menu-card reveal" data-category="entrada">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1573225342350-16731dd9bf83?w=400&h=300&fit=crop" alt="Ensalada César" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Ensalada César Especial</h3>
+            <p class="card-desc">Lechuga romana, pollo a la plancha, crutones artesanales, queso parmesano y aderezo César casero.</p>
+            <div class="card-footer">
+              <span class="card-price">$14.000</span>
+              <button class="add-cart-btn"
+                data-name="Ensalada César"
+                data-price="14000"
+                data-img="https://images.unsplash.com/photo-1573225342350-16731dd9bf83?w=80&h=80&fit=crop">
+                <i class="fas fa-plus"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plato 6 — Postre -->
+        <div class="menu-card reveal" data-category="postre">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&h=300&fit=crop" alt="Brownie con Helado" loading="lazy" />
+            <span class="card-badge hot">🔥 Top</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Brownie con Helado</h3>
+            <p class="card-desc">Brownie tibio de chocolate belga, helado de vainilla artesanal y coulis de frutos rojos.</p>
+            <div class="card-footer">
+              <span class="card-price">$12.000</span>
+              <button class="add-cart-btn"
+                data-name="Brownie con Helado"
+                data-price="12000"
+                data-img="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=80&h=80&fit=crop">
+                <i class="fas fa-plus"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plato 7 — Bebida -->
+        <div class="menu-card reveal" data-category="bebida">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&h=300&fit=crop" alt="Limonada de Coco" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Limonada de Coco</h3>
+            <p class="card-desc">Limonada natural cremosa con leche de coco, hielo frappé y un toque de menta fresca.</p>
+            <div class="card-footer">
+              <span class="card-price">$7.500</span>
+              <button class="add-cart-btn"
+                data-name="Limonada de Coco"
+                data-price="7500"
+                data-img="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=80&h=80&fit=crop">
+                <i class="fas fa-plus"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plato 8 — Principal -->
+        <div class="menu-card reveal" data-category="principal">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop" alt="Costillas BBQ" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Costillas BBQ</h3>
+            <p class="card-desc">Rack de costillas ahumadas 6 horas, glaseadas con salsa BBQ artesanal, servidas con maíz asado.</p>
+            <div class="card-footer">
+              <span class="card-price">$35.000</span>
+              <button class="add-cart-btn"
+                data-name="Costillas BBQ"
+                data-price="35000"
+                data-img="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=80&h=80&fit=crop">
+                <i class="fas fa-plus"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- fin menu-grid -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN PROMOCIONES
+       Combos y ofertas especiales destacados
+  ============================================================ -->
+  <section id="promociones" class="promos-section">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="section-tag">Ofertas Especiales</span>
+        <h2 class="section-title">Promociones</h2>
+        <p class="section-desc">Combos pensados para compartir y disfrutar más ahorrando</p>
+      </div>
+
+      <div class="promos-grid">
+
+        <!-- Promo 1 -->
+        <div class="promo-card promo-featured reveal">
+          <div class="promo-badge">🔥 Más Pedido</div>
+          <div class="promo-img">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=350&fit=crop" alt="Combo Familiar" />
+          </div>
+          <div class="promo-body">
+            <h3>Combo Familiar</h3>
+            <p>2 pollos enteros a la brasa + 4 gaseosas + 2 porciones de papas fritas</p>
+            <div class="promo-prices">
+              <span class="old-price">$75.000</span>
+              <span class="new-price">$58.000</span>
+            </div>
+            <button class="btn btn-primary add-cart-btn"
+              data-name="Combo Familiar"
+              data-price="58000"
+              data-img="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=80&h=80&fit=crop">
+              <i class="fas fa-cart-plus"></i> Agregar al Carrito
+            </button>
+          </div>
+        </div>
+
+        <!-- Promo 2 -->
+        <div class="promo-card reveal">
+          <div class="promo-badge blue">💙 Pareja</div>
+          <div class="promo-img">
+            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&h=350&fit=crop" alt="Combo Pareja" />
+          </div>
+          <div class="promo-body">
+            <h3>Combo Romántico</h3>
+            <p>2 platos a elección + 2 postres especiales + 2 vinos de la casa</p>
+            <div class="promo-prices">
+              <span class="old-price">$95.000</span>
+              <span class="new-price">$72.000</span>
+            </div>
+            <button class="btn btn-primary add-cart-btn"
+              data-name="Combo Romántico"
+              data-price="72000"
+              data-img="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=80&h=80&fit=crop">
+              <i class="fas fa-cart-plus"></i> Agregar al Carrito
+            </button>
+          </div>
+        </div>
+
+        <!-- Promo 3 -->
+        <div class="promo-card reveal">
+          <div class="promo-badge green">🌞 Almuerzo</div>
+          <div class="promo-img">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&h=350&fit=crop" alt="Menú del Día" />
+          </div>
+          <div class="promo-body">
+            <h3>Menú Ejecutivo</h3>
+            <p>Sopa del día + Plato fuerte + Bebida + Postre. Lunes a Viernes</p>
+            <div class="promo-prices">
+              <span class="old-price">$28.000</span>
+              <span class="new-price">$19.500</span>
+            </div>
+            <button class="btn btn-primary add-cart-btn"
+              data-name="Menú Ejecutivo"
+              data-price="19500"
+              data-img="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=80&h=80&fit=crop">
+              <i class="fas fa-cart-plus"></i> Agregar al Carrito
+            </button>
+          </div>
+        </div>
+
+      </div><!-- fin promos-grid -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN OPINIONES / TESTIMONIOS
+       Reseñas de clientes reales
+  ============================================================ -->
+  <section id="opiniones" class="reviews-section">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="section-tag">Lo que dicen</span>
+        <h2 class="section-title">Opiniones de Clientes</h2>
+        <p class="section-desc">Más de 2.000 familias satisfechas nos respaldan</p>
+      </div>
+
+      <!-- Estadísticas rápidas -->
+      <div class="stats-row reveal">
+        <div class="stat-item">
+          <span class="stat-number" data-target="4.9">0</span>
+          <span class="stat-label">⭐ Calificación</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="2400">0</span>
+          <span class="stat-label">👥 Clientes felices</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="25">0</span>
+          <span class="stat-label">🏆 Años de experiencia</span>
+        </div>
+      </div>
+
+      <!-- Tarjetas de reseñas -->
+      <div class="reviews-grid">
+
+        <div class="review-card reveal">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"El mejor pollo a la brasa que he probado en mi vida. La sazón es única y el servicio increíble. Ya venimos cada semana en familia."</p>
+          <div class="reviewer">
+            <img src="https://i.pravatar.cc/60?img=1" alt="María García" />
+            <div>
+              <strong>María García</strong>
+              <span>Cliente frecuente</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Pedí el combo familiar para cumpleaños de mi mamá y todos quedaron fascinados. La presentación, el sabor, todo perfecto. 100% recomendado."</p>
+          <div class="reviewer">
+            <img src="https://i.pravatar.cc/60?img=12" alt="Carlos Pérez" />
+            <div>
+              <strong>Carlos Pérez</strong>
+              <span>Reseña en Google</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"El menú ejecutivo es una maravilla. Por ese precio, la calidad es impresionante. Lo tomo casi todos los días. Los chefs saben lo que hacen."</p>
+          <div class="reviewer">
+            <img src="https://i.pravatar.cc/60?img=5" alt="Sofía Montoya" />
+            <div>
+              <strong>Sofía Montoya</strong>
+              <span>Trabajadora de la zona</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN CONTACTO
+       Datos de contacto, mapa y botón de WhatsApp
+  ============================================================ -->
+  <section id="contacto" class="contact-section">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="section-tag">Encuéntranos</span>
+        <h2 class="section-title">Contacto</h2>
+        <p class="section-desc">¿Tienes alguna consulta? Estamos para atenderte</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Información de contacto -->
+        <div class="contact-info reveal">
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Dirección</h4>
+              <p>Calle 45 #23-67, Barrio El Centro<br />Bogotá, Colombia</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Teléfono</h4>
+              <p>(+57) 300 123 4567<br />(+57) 1 234 5678</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <h4>Email</h4>
+              <p>info@labrasdorada.com<br />pedidos@labrasadorada.com</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <h4>Horario</h4>
+              <p>Lunes — Jueves: 11:00am — 10:00pm<br />Viernes — Sábado: 11:00am — 12:00am<br />Domingo: 12:00pm — 9:00pm</p>
+            </div>
+          </div>
+
+          <!-- Botón WhatsApp destacado -->
+          <a href="https://wa.me/573001234567?text=Hola!%20Quiero%20hacer%20un%20pedido" 
+             target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i>
+            Pedir por WhatsApp
+          </a>
+
+        </div>
+
+        <!-- Mapa incrustado de Google Maps (iframe) -->
+        <div class="map-wrapper reveal">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.796!2d-74.081749!3d4.609710!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9a15b5a44b3b%3A0x0!2sBogot%C3%A1%2C+Colombia!5e0!3m2!1ses!2sco!4v1"
+            width="100%" height="100%"
+            style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación del restaurante">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       Redes sociales, horario resumido y copyright
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <!-- Columna 1: Logo y descripción -->
+        <div class="footer-col">
+          <a href="#inicio" class="logo logo-footer">
+            <span class="logo-icon">🔥</span>
+            <span class="logo-text">La Brasa <em>Dorada</em></span>
+          </a>
+          <p class="footer-desc">
+            Restaurante familiar con más de 25 años ofreciendo lo mejor de la gastronomía colombiana con ingredientes frescos y sabor de hogar.
+          </p>
+          <!-- Redes sociales -->
+          <div class="social-links">
+            <a href="#" aria-label="Facebook" class="social-link">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" aria-label="Instagram" class="social-link">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" aria-label="TikTok" class="social-link">
+              <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://wa.me/573001234567" aria-label="WhatsApp" class="social-link">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna 2: Links rápidos -->
+        <div class="footer-col">
+          <h4 class="footer-title">Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#menu">Nuestro Menú</a></li>
+            <li><a href="#promociones">Promociones</a></li>
+            <li><a href="#opiniones">Opiniones</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Horario -->
+        <div class="footer-col">
+          <h4 class="footer-title">Horario de Atención</h4>
+          <ul class="footer-schedule">
+            <li><span>Lunes — Jueves</span><span>11am – 10pm</span></li>
+            <li><span>Viernes — Sábado</span><span>11am – 12am</span></li>
+            <li><span>Domingo</span><span>12pm – 9pm</span></li>
+          </ul>
+        </div>
+
+      </div><!-- fin footer-grid -->
+
+      <!-- Barra inferior del footer -->
+      <div class="footer-bottom">
+        <p>© 2024 La Brasa Dorada. Todos los derechos reservados.</p>
+        <p>Hecho con ❤️ para los amantes del buen comer</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       PANEL DEL CARRITO (Sidebar deslizante)
+       Se abre al hacer clic en el ícono del carrito
+  ============================================================ -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-cart"></i> Tu Pedido</h3>
+      <button class="cart-close" id="cartClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Lista de items en el carrito -->
+    <div class="cart-items" id="cartItems">
+      <!-- Los ítems se insertan dinámicamente con JavaScript -->
+      <div class="cart-empty" id="cartEmpty">
+        <span>🛒</span>
+        <p>Tu carrito está vacío</p>
+        <small>Agrega platos desde el menú</small>
+      </div>
+    </div>
+
+    <!-- Total y botón de confirmar -->
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total:</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <a href="https://wa.me/573001234567" target="_blank" class="btn btn-primary btn-full" id="checkoutBtn">
+        <i class="fab fa-whatsapp"></i> Confirmar por WhatsApp
+      </a>
+      <button class="btn btn-outline btn-full" id="clearCartBtn">
+        <i class="fas fa-trash"></i> Vaciar Carrito
+      </button>
+    </div>
+  </aside>
+
+  <!-- Botón flotante de WhatsApp (siempre visible) -->
+  <a href="https://wa.me/573001234567" target="_blank" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Script principal de JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
